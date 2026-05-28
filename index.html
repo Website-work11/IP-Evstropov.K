@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИП Евстропов — Логистика</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #eef2ff;
+            overflow-x: hidden;
+            /* Фоновая картинка по вашему запросу */
+            background-image: url('https://avatars.mds.yandex.net/i?id=0d3c2d90f7d8079dc554d028b421c1d7_l-5665685-images-thumbs&n=13');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        /* Затемнение для читаемости текста */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* ========== ВЕРТИКАЛЬНОЕ МЕНЮ ========== */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 280px;
+            background: rgba(10, 15, 30, 0.85);
+            backdrop-filter: blur(12px);
+            border-right: 1px solid rgba(255, 107, 44, 0.4);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+        .logo-side {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .logo-side h2 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #ffb347, #ff6a2c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .nav-side {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .nav-side a {
+            color: #cbd5e6;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            transition: 0.2s;
+            border-left: 2px solid transparent;
+        }
+        .nav-side a:hover, .nav-side a.active {
+            border-left-color: #ff6a2c;
+            color: #ffb347;
+            padding-left: 1.5rem;
+        }
+        .social-side {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            font-size: 1.4rem;
+        }
+        .social-side a {
+            color: #94a3b8;
+            transition: 0.2s;
+        }
+        .social-side a:hover { color: #ff6a2c; }
+
+        /* основной контент */
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem 0;
+        }
+
+        /* ========== АСИММЕТРИЧНЫЙ ХЕРО ========== */
+        .hero-asym {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+        .hero-left {
+            background: rgba(20, 30, 55, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 3rem;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 107, 44, 0.5);
+            transform: rotate(-1deg);
+            transition: 0.3s;
+        }
+        .hero-left:hover {
+            transform: rotate(0deg);
+            border-color: #ff6a2c;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: #ff6a2c20;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            border: 1px solid #ff6a2c;
+            margin-bottom: 1rem;
+        }
+        .hero-left h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .hero-right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-right i {
+            font-size: 12rem;
+            color: #ffb34780;
+            filter: drop-shadow(0 0 20px #ff6a2c);
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* ========== СТАТИСТИКА ========== */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        .stat-card {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 2px solid #ff6a2c;
+        }
+        .stat-card h3 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #ffb347;
+        }
+
+        /* ========== УСЛУГИ (горизонтальный скролл) ========== */
+        .services-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 2rem;
+            padding: 1rem 0 2rem;
+            scrollbar-width: thin;
+        }
+        .service-item {
+            min-width: 300px;
+            background: rgba(15, 25, 45, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid rgba(255,107,44,0.4);
+            transition: 0.3s;
+        }
+        .service-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #ff6a2c;
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #ffb347;
+        }
+
+        /* ========== РЕКВИЗИТЫ ========== */
+        .requisites {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .req-block {
+            background: rgba(0,0,0,0.6);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px dashed #ff6a2c;
+            transition: 0.2s;
+        }
+        .req-block:hover {
+            border-style: solid;
+            box-shadow: 0 0 20px rgba(255,107,44,0.3);
+        }
+
+        /* ========== СПЕЦБЛОК ========== */
+        .special-offer {
+            background: linear-gradient(115deg, #1e2a3a, #0f172a);
+            border-radius: 3rem;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .special-offer::before {
+            content: '⚡';
+            font-size: 8rem;
+            position: absolute;
+            right: -30px;
+            bottom: -30px;
+            opacity: 0.1;
+        }
+
+        /* ========== ФОРМА ========== */
+        .contact-form-block {
+            background: rgba(30, 40, 60, 0.8);
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .contact-form-block input, .contact-form-block textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 1rem;
+            color: white;
+        }
+        .contact-form-block button {
+            background: linear-gradient(95deg, #ff6a2c, #ffb347);
+            border: none;
+            padding: 1rem;
+            width: 100%;
+            border-radius: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        /* ========== ПОДВАЛ ========== */
+        footer {
+            margin-top: 4rem;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #1e293b;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .hero-asym {
+                grid-template-columns: 1fr;
+            }
+            .requisites {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo-side">
+        <h2>Евстропов<br>К.О.</h2>
+        <p style="font-size:0.7rem;">грузовой эксперт</p>
+    </div>
+    <div class="nav-side">
+        <a href="#hero" class="active">Главная</a>
+        <a href="#services">Услуги</a>
+        <a href="#requisites">Реквизиты</a>
+        <a href="#special">Авито/АТИ</a>
+        <a href="#contact">Связь</a>
+    </div>
+    <div class="social-side">
+        <a href="#"><i class="fab fa-vk"></i></a>
+        <a href="#"><i class="fab fa-telegram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero-asym" id="hero">
+            <div class="hero-left">
+                <div class="hero-badge"><i class="fas fa-truck-fast"></i> Надёжная логистика</div>
+                <h1>Перевозим стройматериалы, текстиль и товары для маркетплейсов</h1>
+                <p style="margin: 1rem 0; color: #cbd5e6;">ИП Евстропов Константин Олегович — ваш партнёр в Мордовии и регионах РФ. Работаем с 2024 года, более 100 клиентов.</p>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <a href="#contact" style="background:#ff6a2c; padding:0.8rem 1.8rem; border-radius: 3rem; text-decoration: none; color:white;">Рассчитать →</a>
+                    <a href="#services" style="border:1px solid #ff6a2c; padding:0.8rem 1.8rem; border-radius:3rem; text-decoration: none; color:#ffb347;">Услуги</a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <i class="fas fa-cargo"></i>
+            </div>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats-cards">
+            <div class="stat-card"><h3>с 2024</h3><p>год основания</p></div>
+            <div class="stat-card"><h3>100+</h3><p>клиентов</p></div>
+            <div class="stat-card"><h3>24/7</h3><p>поддержка</p></div>
+            <div class="stat-card"><h3>15+</h3><p>городов РФ</p></div>
+        </div>
+
+        <!-- Услуги -->
+        <h2 style="font-size: 2rem; margin: 2rem 0 1rem;" id="services">Ключевые направления</h2>
+        <div class="services-scroll">
+            <div class="service-item">
+                <div class="service-icon"><i class="fas fa-hard-hat"></i></div>
+                <h3>Стройматериалы</h3>
+                <p>Пиломатериалы, кирпич, бетон. ОКВЭД 46.73 / 43.99. Спецтранспорт малой грузоподъемности.</p>
+            </div>
+            <div class="service-item">
+                <div class="service-icon"><i class="fas fa-box-open"></i></div>
+                <h3>Маркетплейсы (WB,Ozon)</h3>
+                <p>Доставка товаров продавцов до сортировочных центров. Трекинг, бережное отношение.</p>
+            </div>
+            <div class="service-item">
+                <div class="service-icon"><i class="fas fa-tshirt"></i></div>
+                <h3>Текстильные изделия</h3>
+                <p>Ткани, одежда, постельное белье. ОКВЭД 46.41. Перевозка с соблюдением условий хранения.</p>
+            </div>
+            <div class="service-item">
+                <div class="service-icon"><i class="fas fa-handshake"></i></div>
+                <h3>Сборные грузы + Авито/АТИ</h3>
+                <p>Работаем с открытыми площадками. Принимаем любые грузы с учётом габаритов.</p>
+            </div>
+        </div>
+
+        <!-- Реквизиты -->
+        <div class="requisites" id="requisites">
+            <div class="req-block">
+                <i class="fas fa-user-tie" style="font-size: 2rem; color:#ffb347;"></i>
+                <h3>ИП Евстропов Константин Олегович</h3>
+                <p>ОГРНИП: <strong>324130000009682</strong> от 28.03.2024</p>
+                <p>Адрес: Республика Мордовия, Ардатовский район, г. Ардатов</p>
+                <p>Основной ОКВЭД: 49.4 (автомобильный грузовой транспорт)</p>
+            </div>
+            <div class="req-block">
+                <i class="fas fa-address-card" style="font-size: 2rem; color:#ffb347;"></i>
+                <h3>Банковские реквизиты</h3>
+                <p>ИНН: <strong>523401120106</strong></p>
+                <p>Р/с: по запросу</p>
+                <p>Предоставляем закрывающие документы, работаем с юр. лицами и ИП.</p>
+            </div>
+        </div>
+
+        <!-- Спецблок -->
+        <div class="special-offer" id="special">
+            <div style="flex:2">
+                <h3><i class="fas fa-exchange-alt"></i> Особые условия для площадок Авито и АТИ</h3>
+                <p>Ежедневно выполняем заказы с бирж грузоперевозок. Принимаем сборные грузы, помогаем с погрузкой. <strong>Консолидация грузов из Ардатова</strong> и отправка в регионы — наша фишка!</p>
+                <p style="margin-top: 1rem;">➕ Догруз в попутные направления — экономьте до 30%</p>
+            </div>
+            <div style="flex:1; text-align: center;">
+                <i class="fas fa-truck" style="font-size: 4rem; color:#ffb347;"></i>
+            </div>
+        </div>
+
+        <!-- Форма -->
+        <div class="contact-form-block" id="contact">
+            <h3>Рассчитать стоимость перевозки</h3>
+            <p>Оставьте заявку — ответим в течение 15 минут</p>
+            <form id="callbackForm">
+                <input type="text" placeholder="Ваше имя" id="nameField" required>
+                <input type="tel" placeholder="Телефон или email" id="contactField" required>
+                <textarea rows="2" placeholder="Груз, вес, направление (пример: пиломатериалы 2т, Ардатов — Саранск)"></textarea>
+                <button type="submit">Отправить заявку →</button>
+            </form>
+        </div>
+
+        <footer>
+            <p>© 2025 ИП Евстропов Константин Олегович | ИНН 523401120106 | ОГРНИП 324130000009682</p>
+            <p>Республика Мордовия, г. Ардатов | Грузоперевозки стройматериалов, товаров для маркетплейсов, текстиля и сборных грузов</p>
+        </footer>
+    </div>
+</div>
+
+<script>
+    // плавный скролл
+    document.querySelectorAll('.nav-side a, .hero-left a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const target = document.getElementById(targetId);
+            if(target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            document.querySelectorAll('.nav-side a').forEach(a => a.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+    // форма
+    document.getElementById('callbackForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('nameField').value.trim();
+        const contact = document.getElementById('contactField').value.trim();
+        if(!name || !contact) {
+            alert('Заполните имя и контактные данные');
+            return;
+        }
+        alert(`Спасибо, ${name}! Мы свяжемся с вами в ближайшее время.`);
+        this.reset();
+    });
+</script>
+</body>
+</html>
